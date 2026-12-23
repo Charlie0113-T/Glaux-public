@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Run your trained model on the USB camera and say what it sees.
+"""Run the trained model on the USB camera and say what it sees.
 
     python classify.py                    camera 0, int8 model, prints to the terminal
     python classify.py --web              also streams the camera with the label to your browser
     python classify.py --source mug.jpg   test one photo: prints the top 3 guesses
     python classify.py --model model/model_fp32.onnx   the float32 model, to compare speed
 
-Expects the files from pi_bundle.zip in model/ next to this script.
+Expects the model files from huggingface.co/EchoForgeEF/Glaux-v0 in model/ next to this script.
 """
 import argparse
 import json
@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def preprocess(frame_bgr, size, mean, std):
-    """Exactly what the notebook did to its exam photos: centre square, resize, RGB, 0–1, normalise."""
+    """The same preparation as in training: centre square, resize, RGB, 0–1, normalise."""
     square = cv2.resize(center_square(frame_bgr), (size, size), interpolation=cv2.INTER_AREA)
     rgb = cv2.cvtColor(square, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
     x = (rgb - np.array(mean, np.float32)) / np.array(std, np.float32)
@@ -50,7 +50,7 @@ def main():
     model_path = Path(args.model)
     info_path = model_path.with_name("model_info.json")
     if not model_path.exists() or not info_path.exists():
-        raise SystemExit(f"Need {model_path} and {info_path.name} next to it. Unzip pi_bundle.zip into {HERE / 'model'} first.")
+        raise SystemExit(f"Need {model_path} and {info_path.name} next to it. Download them from huggingface.co/EchoForgeEF/Glaux-v0 into {HERE / 'model'} first.")
     info = json.loads(info_path.read_text())
     labels, size, mean, std = info["labels"], info["input_size"], info["mean"], info["std"]
 

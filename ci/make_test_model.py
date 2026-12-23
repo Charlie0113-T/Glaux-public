@@ -1,5 +1,5 @@
 """Makes ci/GlauxModel.mlpackage: a tiny, untrained stand-in for your model, so the Mac build check
-can prove that Xcode compiles a model into the app. Same wrapper and convert() settings as notebook Part 13b.
+can prove that Xcode compiles a model into the app. Same wrapper and convert() settings as the real model.
 
     pip install torch coremltools
     python ci/make_test_model.py

@@ -1,4 +1,4 @@
-# Models and photos are made in Colab or on the Pi, and change every time you retrain: keep them out of git
+# Models come from Hugging Face and photos from the Pi: keep them out of git
 *.mlpackage
 !ci/GlauxModel.mlpackage
 *.onnx

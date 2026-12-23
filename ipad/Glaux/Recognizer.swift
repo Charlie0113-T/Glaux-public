@@ -26,8 +26,8 @@ enum ModelError: LocalizedError {
     case missing
 
     var errorDescription: String? {
-        "No model yet. Run Part 13 of the notebook in Colab, unzip glaux_ipad_model.zip on your Mac, "
-            + "drag GlauxModel.mlpackage into the Glaux folder in Xcode, and press Run again."
+        "No model yet. Download GlauxModel.mlpackage from huggingface.co/EchoForgeEF/Glaux-v0, "
+            + "drag it into the Glaux folder in Xcode, and press Run again."
     }
 }
 
@@ -49,8 +49,8 @@ final class Recognizer: @unchecked Sendable {
         let model = try MLModel(contentsOf: url, configuration: configuration)
 
         let request = VNCoreMLRequest(model: try VNCoreMLModel(for: model))
-        // The centre square of the frame, shrunk to 224 × 224: what val_tf in the notebook and classify.py on the Pi do.
-        // Dividing by 255, MEAN and STD happen inside the model (Part 13b).
+        // The centre square of the frame, shrunk to 224 × 224: what training and classify.py on the Pi do.
+        // Dividing by 255, MEAN and STD happen inside the model.
         request.imageCropAndScaleOption = .centerCrop
         self.request = request
         smoothed = [:]
