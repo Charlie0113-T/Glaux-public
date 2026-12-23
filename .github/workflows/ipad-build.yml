@@ -1,0 +1,39 @@
+# Builds the Glaux iPad app with real Xcode on a Mac, so a Swift or project mistake shows up here
+# instead of on Charles's Mac. Runs only when the app changes.
+# A private repo's macOS minutes count 10x against GitHub's free allowance: about 40 per run.
+name: iPad build
+
+on:
+  push:
+    branches: [main]
+    paths: ["ipad/**", "ci/**", ".github/workflows/ipad-build.yml"]
+  pull_request:
+    paths: ["ipad/**", "ci/**", ".github/workflows/ipad-build.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: ipad-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: Build with no model (the app must still build, and say "No model yet")
+        run: >
+          xcodebuild -project ipad/Glaux.xcodeproj -target Glaux -sdk iphoneos -configuration Debug
+          CODE_SIGNING_ALLOWED=NO SYMROOT="$RUNNER_TEMP/no-model" build
+
+      - name: Build with a tiny test model where yours goes
+        run: |
+          cp -R ci/GlauxModel.mlpackage ipad/Glaux/
+          xcodebuild -project ipad/Glaux.xcodeproj -target Glaux -sdk iphoneos -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO SYMROOT="$RUNNER_TEMP/with-model" build
+          test -d "$RUNNER_TEMP/with-model/Debug-iphoneos/Glaux.app/GlauxModel.mlmodelc"
+          echo "GlauxModel.mlmodelc is inside Glaux.app"
