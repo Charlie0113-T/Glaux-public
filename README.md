@@ -1,12 +1,12 @@
-<p align="center"><img src="release/v0/assets/glaux.jpg" alt="Glaux: a statue of Athena with her owl, under a night sky" width="100%"></p>
+<p align="center"><img src="release/v1/assets/glaux.jpg" alt="Glaux: a statue of Athena with her owl, under a night sky" width="100%"></p>
 
 # Glaux
 
 A Christmas project: an image model that looks through a camera and says what it sees. I trained it in Google Colab on photos taken at home, and it runs live on a Raspberry Pi 4 Model B with a USB camera, and on an iPad as the Glaux app.
 
-The trained model is on Hugging Face: **[EchoForgeEF/Glaux-v0](https://huggingface.co/EchoForgeEF/Glaux-v0)**. Download it and run it; there's nothing to train.
+The trained model is on Hugging Face: **[EchoForgeEF/Glaux-v1](https://huggingface.co/EchoForgeEF/Glaux-v1)**. Download it and run it; there's nothing to train. The first version, [Glaux-v0](https://huggingface.co/EchoForgeEF/Glaux-v0), is still there too.
 
-It knows seven things, **Apple · Beer · Bowl · Filtered** (a water dispenser) **· Handsoap · Spoon · Yogurt**, plus **Nothing**. It learned *these* objects in *this* home, so yours may not be recognized. The [model card](https://huggingface.co/EchoForgeEF/Glaux-v0) says how well it does and what it gets wrong.
+It knows 14 things, **Apple · Beer · Book · Bowl · Calculator · Filtered** (a water dispenser) **· Handsoap · Keyboard · Lamp · Lily's Monkey · Macbook · Mouse · Spoon · Yogurt**, plus **Nothing**. It learned *these* objects in *this* home, so yours may not be recognized. The [model card](https://huggingface.co/EchoForgeEF/Glaux-v1) says how well it does and what it gets wrong.
 
 | File | What it's for |
 |---|---|
@@ -68,7 +68,7 @@ On the Pi:
 ```bash
 mkdir -p ~/vision/model && cd ~/vision/model
 for f in model_int8.onnx model_fp32.onnx model_info.json; do
-  curl -fLO "https://huggingface.co/EchoForgeEF/Glaux-v0/resolve/main/$f"
+  curl -fLO "https://huggingface.co/EchoForgeEF/Glaux-v1/resolve/main/$f"
 done
 ```
 
@@ -85,7 +85,7 @@ python classify.py --web
 It prints a line each time the answer changes, and every 5 seconds how fast it's going:
 
 ```
-model_int8.onnx: Apple, Beer, Bowl, Filtered, Handsoap, Nothing, Spoon, Yogurt. Press Ctrl+C to stop.
+model_int8.onnx: Apple, Beer, Book, Bowl, Calculator, Filtered, Handsoap, Keyboard, Lamp, Lily's Monkey, Macbook, Mouse, Nothing, Spoon, Yogurt. Press Ctrl+C to stop.
 21:04:11  Nothing  (97%)
 21:04:15  Apple  (94%)
           14.8 frames/s, model 38 ms per frame
@@ -114,7 +114,7 @@ The same model, on an iPad's camera. On an iPad Air (M2) it runs on the Neural E
 git clone https://github.com/Charlie0113-T/Glaux-public
 brew install hf
 cd Glaux-public
-hf download EchoForgeEF/Glaux-v0 --include "GlauxModel.mlpackage/*" --local-dir ipad/Glaux
+hf download EchoForgeEF/Glaux-v1 --include "GlauxModel.mlpackage/*" --local-dir ipad/Glaux
 ```
 
 **Open it.**
@@ -159,7 +159,7 @@ The camera fills the screen. As on the Pi's browser preview, the white square is
 | pip finds no `onnxruntime` for your system | It's the 32-bit OS (`uname -m` says `armv7l`). Re-flash with 64-bit. |
 | `Could not open '0'` | `ls /dev/video*`, unplug and replug the camera, try `--source 1`. |
 | The camera stops after a while | Too little power. Use the official 3 A supply, or a powered USB hub for the camera. |
-| Wrong answers | It only knows the objects listed at the top, as they looked at home. See the [model card](https://huggingface.co/EchoForgeEF/Glaux-v0). |
+| Wrong answers | It only knows the objects listed at the top, as they looked at home. See the [model card](https://huggingface.co/EchoForgeEF/Glaux-v1). |
 | `Need ... model_int8.onnx` | The model isn't in `~/vision/model/`. Do step 2. |
 | Browser page won't load | Pi and laptop must be on the same Wi-Fi. Try the Pi's IP address (`hostname -I`) instead of `raspberrypi.local`. |
 | The Pi gets hot | Normal under constant load. It slows itself down at 80 °C (`vcgencmd measure_temp`). A heatsink or fan helps, or `--threads 2`. |
