@@ -5,7 +5,7 @@ How to set it up and run it is in step 4 of the `README.md` one folder up. What'
 | File | What it does |
 |---|---|
 | `Glaux.xcodeproj` | The Xcode project. Double-click it to open. |
-| `Glaux/GlauxModel.mlpackage` | The model. Not in git: download it from [EchoForgeEF/Glaux-v0](https://huggingface.co/EchoForgeEF/Glaux-v0) (step 4). |
+| `Glaux/GlauxModel.mlpackage` | The model. Not in git: download it from [EchoForgeEF/Glaux-v1](https://huggingface.co/EchoForgeEF/Glaux-v1) (step 4). |
 | `Glaux/GlauxApp.swift` | Starts the app. |
 | `Glaux/ContentView.swift` | The screen: the camera, the white square, the panel with the answer. |
 | `Glaux/AppModel.swift` | What the screen shows, the Neural Engine / GPU / CPU switch, and "not sure" below 60%. |

@@ -26,7 +26,7 @@ enum ModelError: LocalizedError {
     case missing
 
     var errorDescription: String? {
-        "No model yet. Download GlauxModel.mlpackage from huggingface.co/EchoForgeEF/Glaux-v0, "
+        "No model yet. Download GlauxModel.mlpackage from huggingface.co/EchoForgeEF/Glaux-v1, "
             + "drag it into the Glaux folder in Xcode, and press Run again."
     }
 }
