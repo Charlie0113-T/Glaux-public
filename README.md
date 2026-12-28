@@ -171,3 +171,7 @@ The camera fills the screen. As on the Pi's browser preview, the white square is
 ## Acknowledgements
 
 Thank you to my sister, Lily Tao (https://github.com/lily-luna-tao), who helped sort the training photos.
+
+## License
+
+Copyright 2026 Charles Tao. The code is under the [Apache License 2.0](LICENSE), the same as the model on Hugging Face. The model starts from torchvision's pretrained weights, which are BSD 3-Clause ([copy](release/v1/LICENSE-torchvision.txt)).
